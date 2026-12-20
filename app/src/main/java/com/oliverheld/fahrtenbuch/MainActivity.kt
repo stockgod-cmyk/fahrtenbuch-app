@@ -74,7 +74,9 @@ class MainActivity: ComponentActivity() {
                                 permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.GERMANY.toString())
+                                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "de-DE")
+                                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "de-DE")
+                                    putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, true)
                                     putExtra(RecognizerIntent.EXTRA_PROMPT, "Sage z.B. 'Von Höhenkirchen nach München 20 km Kundentermin'")
                                 }
                                 speechLauncher.launch(intent)
